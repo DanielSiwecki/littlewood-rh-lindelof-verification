@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Lindelöf hypothesis from the Riemann hypothesis"
+  description: >-
+    A Lean 4 proof that the Riemann hypothesis (Mathlib's RiemannHypothesis) implies the Lindelöf
+    hypothesis: for every real ε > 0 there is C with |ζ(1/2 + it)| ≤ C (1 + |t|)^ε for all real t.
+    The proof follows Littlewood (1912) as presented in Titchmarsh §14.2. A crude bound
+    |ζ(s)| ≤ C (Im s + 5) on 1/4 ≤ Re s ≤ 4 comes from the alternating zeta function and the maximum
+    modulus principle near the zeros of 1 - 2^(1-s). Under RH, ζ has a holomorphic logarithm on the
+    disc |s - (2 + it)| < 3/2. The Borel–Carathéodory theorem bounds it by a constant on the circle of
+    radius 1/2 and by O(log t) on the circle of radius 3/2 - δ/2. Hadamard's three circles theorem
+    (derived from Mathlib's three lines theorem) then gives |log ζ(s)| ≪ (log t)^θ with θ < 1 for
+    1/2 + δ ≤ Re s ≤ 3/2, hence |ζ(s)| ≤ t^ε there. A second application of three circles, on the
+    circles |s - (1 + it)| = 1/2 - δ and 3/4, reaches the critical line. Small |t| are handled by
+    compactness and negative t by the symmetry ζ(conj s) = conj ζ(s).
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.NT", "math.CV"]
+  msc2020: ["11M06", "11M26", "30D15", "03B35"]
+
+sources:
+  - title: "Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a pas de zéros dans le demi-plan R(s) > 1/2"
+    authors:
+      - "J. E. Littlewood"
+    type: "article"
+    location: "Comptes Rendus de l'Académie des Sciences Paris 154 (1912), pp. 263-266"
+    relationship: "formalizes"
+    note: "Littlewood's proof that the Riemann hypothesis implies the Lindelöf hypothesis."
+  - title: "The Theory of the Riemann Zeta-Function"
+    authors:
+      - "E. C. Titchmarsh"
+      - "D. R. Heath-Brown"
+    type: "book"
+    location: "2nd edition, Oxford University Press, 1986, §14.2"
+    relationship: "formalizes"
+    note: "The argument formalized here (Borel–Carathéodory and Hadamard three circles applied to log ζ)."
+  - title: "AI and Number Theory: problem list (Problem 7, lindeloef_hypothesis)"
+    authors:
+      - "American Institute of Mathematics"
+    type: "website"
+    location: "https://www.aimath.org/pastworkshops/aint26problemlist.lean"
+    relationship: "other"
+    note: >-
+      The conclusion is this statement with ε written as a real number. In the AIM file the binder
+      `∀ ε > 0` has no type ascription and Lean elaborates ε as a natural number.
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/palomar-density-hypothesis"
+    relationship: "other"
+    note: >-
+      The density hypothesis from the Riemann hypothesis, by the same author; the alternating zeta
+      function lemmas in LindelofRH/Eta.lean are taken from it.
+
+status:
+  scope: >-
+    Formalized: Mathlib's RiemannHypothesis implies the Lindelöf hypothesis, in the form
+    ∀ ε : ℝ, ε > 0 → ∃ C, ∀ t, ‖ζ(1/2 + t i)‖ ≤ C (1 + |t|)^ε. Not formalized: the Riemann hypothesis
+    itself, which is an explicit hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent planned the proof, wrote the Lean code, compiled it with lake, and fixed errors.
+      cost:
+        wall_time: "about 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for the Lindelöf hypothesis to be formalized from the Riemann hypothesis
+        and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proof; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    The conclusion is the AIM Problem 7 statement with the type of ε written out as ℝ (see the
+    note on the AIM source). The hypothesis is Mathlib's RiemannHypothesis, unchanged.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound. No
+    independent human mathematical review.
+
+alignment:
+  namespace: "Lindelof"
+  statements:
+    - source: "Littlewood (1912): the Riemann hypothesis implies the Lindelöf hypothesis"
+      lean: "Lindelof.lindeloef_hypothesis_of_riemannHypothesis"
+      module: "Solution"
+      status: "proved"
+      note: "The Riemann hypothesis is an explicit hypothesis (Mathlib's RiemannHypothesis)."
+
+acknowledgements: >-
+  Mathlib (Borel–Carathéodory theorem, Hadamard three lines theorem, Morera and primitives on discs,
+  maximum modulus principle, the Riemann zeta function and its conjugation symmetry).
