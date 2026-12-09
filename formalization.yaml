@@ -7,14 +7,17 @@ project:
     A Lean 4 proof that the Riemann hypothesis (Mathlib's RiemannHypothesis) implies the Lindelöf
     hypothesis: for every real ε > 0 there is C with |ζ(1/2 + it)| ≤ C (1 + |t|)^ε for all real t.
     The proof follows Littlewood (1912) as presented in Titchmarsh §14.2. A crude bound
-    |ζ(s)| ≤ C (Im s + 5) on 1/4 ≤ Re s ≤ 4 comes from the alternating zeta function and the maximum
-    modulus principle near the zeros of 1 - 2^(1-s). Under RH, ζ has a holomorphic logarithm on the
-    disc |s - (2 + it)| < 3/2. The Borel–Carathéodory theorem bounds it by a constant on the circle of
-    radius 1/2 and by O(log t) on the circle of radius 3/2 - δ/2. Hadamard's three circles theorem
-    (derived from Mathlib's three lines theorem) then gives |log ζ(s)| ≪ (log t)^θ with θ < 1 for
-    1/2 + δ ≤ Re s ≤ 3/2, hence |ζ(s)| ≤ t^ε there. A second application of three circles, on the
-    circles |s - (1 + it)| = 1/2 - δ and 3/4, reaches the critical line. Small |t| are handled by
-    compactness and negative t by the symmetry ζ(conj s) = conj ζ(s).
+    |ζ(s)| ≤ C (Im s + 5) for 1/4 ≤ Re s ≤ 4 and Im s ≥ 2 (away from the pole at s = 1) comes from
+    the alternating zeta function and the maximum modulus principle near the zeros of 1 - 2^(1-s).
+    Under RH, for t ≥ 10 the disc |s - (2 + it)| < 3/2, which lies in Re s > 1/2 and Im s > 8, contains
+    no zero of ζ, so ζ has a holomorphic logarithm there. The Borel–Carathéodory theorem bounds it by
+    a constant on the circle of radius 1/2 and by O(log t) on the circle of radius 3/2 - δ/2.
+    Hadamard's three circles theorem (derived from Mathlib's three lines theorem) then gives
+    |log ζ(s)| ≪ (log t)^θ with θ < 1 for 1/2 + δ ≤ Re s ≤ 3/2 and t = Im s ≥ 10, hence |ζ(s)| ≤ t^ε
+    there once t is large enough. A second application of three circles, on the circles
+    |s - (1 + it)| = 1/2 - δ and 3/4 for large positive t, reaches the critical line. The remaining
+    bounded range of t is handled by compactness, and negative t by the symmetry
+    ζ(conj s) = conj ζ(s).
   authors:
     - "Mark Vladimir Prizmic"
   license: "MIT"
@@ -23,7 +26,7 @@ project:
 
 classification:
   arxiv: ["math.NT", "math.CV"]
-  msc2020: ["11M06", "11M26", "30D15", "03B35"]
+  msc2020: ["11M06", "11M26", "30D15"]
 
 sources:
   - title: "Quelques conséquences de l'hypothèse que la fonction ζ(s) de Riemann n'a pas de zéros dans le demi-plan R(s) > 1/2"
