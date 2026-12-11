@@ -31,6 +31,18 @@ lake build
 Lean `v4.36.0`, Mathlib `v4.36.0`. `#print axioms Lindelof.lindeloef_hypothesis_of_riemannHypothesis`
 gives `[propext, Classical.choice, Quot.sound]`.
 
+## certXiv verification submission
+
+This repository is a verification fork of the original Lean 4 development by Mark Vladimir Prizmic: https://github.com/markprizmic1-source/lindelof-rh-lean. The mathematical formalization and proof development remain attributed to the original author.
+
+The challenge statement in `Challenge.lean` is completed here by importing `LindelofRH` and applying the already-proved theorem `LindelofRH.lindelof_of_RH`. The underlying mathematical proof modules are unchanged.
+
+Independent checks performed for this submission:
+
+- `lake build` succeeds with Lean 4.36.0 and Mathlib 4.36.0.
+- No `sorry` or `admit` remains in the project's Lean source files.
+- Lean's `#print axioms` for `Lindelof.lindeloef_hypothesis_of_riemannHypothesis` reports exactly `[propext, Classical.choice, Quot.sound]`.
+
 ## License
 
 MIT. See `LICENSE`.

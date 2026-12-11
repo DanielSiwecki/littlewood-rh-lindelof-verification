@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import LindelofRH
 
 /-!
 # The Lindelöf hypothesis from the Riemann hypothesis
@@ -25,6 +26,7 @@ for all `ε > 0` there is a constant `C` such that `‖ζ(1/2 + t i)‖ ≤ C (1
 theorem lindeloef_hypothesis_of_riemannHypothesis (hRH : RiemannHypothesis) :
     ∀ ε : ℝ, ε > 0 → ∃ C : ℝ, ∀ t : ℝ,
       ‖riemannZeta (1 / 2 + t * Complex.I)‖ ≤ C * (1 + |t|) ^ ε := by
-  sorry
+  intro ε hε
+  exact LindelofRH.lindelof_of_RH hRH ε hε
 
 end Lindelof
