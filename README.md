@@ -35,6 +35,8 @@ gives `[propext, Classical.choice, Quot.sound]`.
 
 This repository is a verification fork of the original Lean 4 development by Mark Vladimir Prizmic: https://github.com/markprizmic1-source/lindelof-rh-lean. The mathematical formalization and proof development remain attributed to the original author.
 
+**Independent verification and challenge-wrapper contribution:** Daniel Adam Siwecki ([LinkedIn](https://www.linkedin.com/in/daniel-adam-siwecki/)). This contribution does not claim authorship of the underlying mathematical proof.
+
 The challenge statement in `Challenge.lean` is completed here by importing `LindelofRH` and applying the already-proved theorem `LindelofRH.lindelof_of_RH`. The underlying mathematical proof modules are unchanged.
 
 Independent checks performed for this submission:
